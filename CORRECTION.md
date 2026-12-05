@@ -28,6 +28,8 @@
 - 核认后沿原 `/listen` 用样件输出的补听原片登记 `r`，`line_ids` 为 `["A"]`。向 `/revalidate` 传重报号、未使用的请求号、`line_id` 为 `A`、`occurrence` 为 `r`。`retain_earlier` 返回 409，`resolve_pair` 可签且新册的有效依据为 A/r、B/q。
 - 从另一个未办理勘正的新样件开始。核认后登记 `s`，实际覆盖 B、C、D，再用 `/admit` 为 C 取得准入。用 `s` 补 B 返回 409。登记只覆盖 C 的 `t` 后原号续办，两种口径都可补 B。C 的首签使用 `t`，只有 `s` 可作候选的 D 无法获得新准入。新册的 A、B 对应原首执 p、q 和有效依据 p、s。服务重开后可以核对新旧册和原号复领。
 
+服务公布口径由环境变量 `QINGXI_CORRECTION_POLICY` 固定，全体重报沿用同一种；缺省为 `retain_earlier`，可设为 `resolve_pair`。核认时写入重报件并在该件各响应中公布。
+
 ## 运行
 
-`.pointwise-runtime.json` 声明版本 1 的 API 运行入口。`setup` 是准备命令的参数数组列表，`start`、`verify` 和 `demo` 各是一个参数数组。启动入口使用平台传入的 `${POINTWISE_HOST}` 和 `${POINTWISE_PORT}`，监听 `127.0.0.1`，`GET /ready` 用于就绪检查。基线的 `verify` 执行原完整回归，`demo` 执行原工作日场景。`python3 -B correction_rehearsal.py check` 用独立临时库创建上述旧册，重开后核对原首执和旧册。
+`.pointwise-runtime.json` 声明版本 1 的 API 运行入口。`setup` 是准备命令的参数数组列表，`start`、`verify` 和 `demo` 各是一个参数数组。启动入口使用平台传入的 `${POINTWISE_HOST}` 和 `${POINTWISE_PORT}`，监听 `127.0.0.1`，`GET /ready` 用于就绪检查。基线的 `verify` 执行原完整回归（含勘正场景），`demo` 执行原工作日场景。`python3 -B correction_rehearsal.py check` 用独立临时库创建上述旧册，重开后核对原首执和旧册。

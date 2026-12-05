@@ -29,7 +29,8 @@ def find_sealed_manifest(db: sqlite3.Connection, delivery_no: str) -> EditionMan
     if row is None:
         return None
     entries = tuple(
-        DeliveryEntry(item["position"], item["line_id"], item["text"], FirstReceipt(**item["receipt"]))
+        DeliveryEntry(item["position"], item["line_id"], item["text"],
+                      FirstReceipt(**item["receipt"]), item.get("correction"))
         for item in json.loads(row["entries_json"])
     )
     return EditionManifest(row["revision"], row["delivery_no"], entries)

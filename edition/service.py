@@ -8,6 +8,8 @@ import sqlite3
 from admission.commitments import initialize_commitments
 from admission.requests import admit_line
 from contracts import BusinessError
+from correction.service import coalesce_report, get_correction_status, revalidate_line
+from correction.store import initialize_correction
 from draft.clips import initialize_clips
 from draft.freeze import freeze_revision
 from draft.lines import initialize_lines
@@ -27,7 +29,7 @@ from review.observations import initialize_observations, register_observation
 INITIALIZERS = (
     initialize_revisions, initialize_lines, initialize_clips, initialize_observations,
     initialize_coverage, initialize_commitments, initialize_claims, initialize_receipts,
-    initialize_manifests,
+    initialize_correction, initialize_manifests,
 )
 OPERATIONS = {
     "freeze": (True, freeze_revision),
@@ -38,6 +40,9 @@ OPERATIONS = {
     "receipt": (False, get_receipt),
     "seal": (True, seal_edition),
     "delivery": (False, get_delivery),
+    "coalesce": (True, coalesce_report),
+    "correction-status": (False, get_correction_status),
+    "revalidate": (True, revalidate_line),
 }
 MAX_BODY_BYTES = 1024 * 1024
 logger = logging.getLogger(__name__)

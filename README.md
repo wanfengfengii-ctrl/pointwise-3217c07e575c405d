@@ -16,7 +16,9 @@ python3 -B -m edition.service --database workroom.sqlite3 --port 8765
 
 ## 接口
 
-八个路径都接收 `POST` 和 `Content-Type: application/json`，请求体为一个 UTF-8 JSON 对象，每次至多 1 MiB。表中列出的字段为完整请求字段。稿版号为服务分配的正整数。讲词标识、原片本地标识、任次和各类原号使用最多 128 字符的非空可打印字符串，首尾无空白。标题最多 256 字符，正文、原片出处和实听文本最多 4000 字符。稿序从 1 起连续，提交顺序就是稿序。
+八个基础路径都接收 `POST` 和 `Content-Type: application/json`，请求体为一个 UTF-8 JSON 对象，每次至多 1 MiB。表中列出的字段为完整请求字段。稿版号为服务分配的正整数。讲词标识、原片本地标识、任次和各类原号使用最多 128 字符的非空可打印字符串，首尾无空白。标题最多 256 字符，正文、原片出处和实听文本最多 4000 字符。稿序从 1 起连续，提交顺序就是稿序。
+
+另有三条勘正路径，详见 CORRECTION.md。
 
 | 路径 | 请求字段 | 成功结果 |
 | --- | --- | --- |
@@ -53,3 +55,4 @@ python3 -B -m edition.service --database workroom.sqlite3 --port 8765
 - `tests/test_preparation.py` 覆盖同文异次、无部分冻稿、实际具名覆盖、片外覆盖、错版及同名原片、空候选和未知标识。
 - `tests/test_publication.py` 覆盖独立候选、真正短缺、原号固定、正式占用、双向签发、三条连续换配、两种请求先后、失答和重复初始化。
 - `tests/test_handoff.py` 覆盖待签缺项、补签后原号封存、签发反序时的稿序和跨版历史来源。
+- `tests/test_correction.py` 覆盖重报核认两种口径、待补缺项、补据槽、占用与保留、他人待签依据和重开复领。
